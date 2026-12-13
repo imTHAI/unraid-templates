@@ -31,6 +31,12 @@ With Network Type Host, OpenCanary listens on the ports set in opencanary.conf, 
   <DonateText/>
   <DonateLink/>
   <Requires/>
+  <Changes>
+### 2026-12-13
+- Add --tmpfs=/run to Extra Parameters: the container no longer stops after a restart ("Another twistd server is running"). Existing installs: add --tmpfs=/run to Extra Parameters by hand.
+- Overview: how to create opencanary.conf before the first start, default services, port conflicts with Network Type Host
+- Fix Registry and Icon links
+  </Changes>
   <Config Name="http" Target="80" Default="80" Mode="tcp" Description="Host port for the fake web login, ex. 80. Used only with Network Type Bridge, where it maps to port 80 in the container; change it (ex. 8080) if the server already uses 80. With Host or Custom : br0 the port comes from http.port in opencanary.conf and the service runs only if http.enabled is true there." Type="Port" Display="always" Required="false" Mask="false">80</Config>
   <Config Name="ftp" Target="21" Default="21" Mode="tcp" Description="Host port for the fake FTP server, ex. 21. Used only with Network Type Bridge, where it maps to port 21 in the container; change it (ex. 8021) if the server already uses 21. With Host or Custom : br0 the port comes from ftp.port in opencanary.conf and the service runs only if ftp.enabled is true there." Type="Port" Display="always" Required="false" Mask="false">21</Config>
   <Config Name="ssh" Target="22" Default="22" Mode="tcp" Description="Host port for the fake SSH server, ex. 22. Used only with Network Type Bridge, where it maps to port 22 in the container; change it (ex. 8022) if the server already uses 22. With Host or Custom : br0 the port comes from ssh.port in opencanary.conf and the service runs only if ssh.enabled is true there." Type="Port" Display="always" Required="false" Mask="false">22</Config>
