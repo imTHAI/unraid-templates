@@ -2,7 +2,7 @@
 <Container version="2">
   <Name>OpenCanary</Name>
   <Repository>thinkst/opencanary</Repository>
-  <Registry>https://hub.docker.com/r/imthai/opencanary</Registry>
+  <Registry>https://hub.docker.com/r/thinkst/opencanary</Registry>
   <Network>host</Network>
   <MyIP/>
   <Shell>sh</Shell>
@@ -13,26 +13,28 @@
 &#xD;
 !! It is obviously recommended to use a dedicated IP for this container so as not to have port conflicts used.&#xD;
 &#xD;
-The following services are enabled by default:&#xD;
-telnet&#xD;
-ssh &#xD;
-http &#xD;
-https</Overview>
+Before the first start, create the config file, or the container stops with "No config file found". In the Unraid terminal:&#xD;
+docker run --rm -v /mnt/user/appdata/opencanary:/etc/opencanaryd thinkst/opencanary --copyconfig&#xD;
+Then edit /mnt/user/appdata/opencanary/opencanary.conf and start the container.&#xD;
+&#xD;
+The default config enables only the FTP service (port 21). Turn on others in opencanary.conf, for example "ssh.enabled": true.&#xD;
+&#xD;
+With Network Type Host, OpenCanary listens on the ports set in opencanary.conf, not on the ports below. If one of them is already in use on the server (22 SSH, 80 and 443 webGUI, 21 when the Unraid FTP server is on), the whole container stops with "Couldn't listen on any:22". Give the container its own IP (Network Type Custom : br0) to use those ports.</Overview>
   <Category>Tools: Network:Other</Category>
   <WebUI/>
   <TemplateURL/>
-  <Icon>https://github.com/thinkst/opencanary/blob/master/docs/logo.png</Icon>
-  <ExtraParams/>
+  <Icon>https://raw.githubusercontent.com/thinkst/opencanary/master/docs/logo.png</Icon>
+  <ExtraParams>--tmpfs=/run</ExtraParams>
   <PostArgs/>
   <CPUset/>
   <DateInstalled>1721414591</DateInstalled>
   <DonateText/>
   <DonateLink/>
   <Requires/>
-  <Config Name="http" Target="80" Default="80" Mode="tcp" Description="" Type="Port" Display="always" Required="false" Mask="false">80</Config>
-  <Config Name="ftp" Target="21" Default="21" Mode="tcp" Description="" Type="Port" Display="always" Required="false" Mask="false">21</Config>
-  <Config Name="ssh" Target="22" Default="22" Mode="tcp" Description="" Type="Port" Display="always" Required="false" Mask="false">22</Config>
-  <Config Name="telnet" Target="23" Default="23" Mode="tcp" Description="" Type="Port" Display="always" Required="false" Mask="false">23</Config>
-  <Config Name="https" Target="443" Default="443" Mode="tcp" Description="" Type="Port" Display="always" Required="false" Mask="false">443</Config>
-  <Config Name="CONFIG" Target="/etc/opencanaryd/" Default="/mnt/user/appdata/opencanary" Mode="rw" Description="" Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/opencanary</Config>
+  <Config Name="http" Target="80" Default="80" Mode="tcp" Description="Host port for the fake web login, ex. 80. Used only with Network Type Bridge, where it maps to port 80 in the container; change it (ex. 8080) if the server already uses 80. With Host or Custom : br0 the port comes from http.port in opencanary.conf and the service runs only if http.enabled is true there." Type="Port" Display="always" Required="false" Mask="false">80</Config>
+  <Config Name="ftp" Target="21" Default="21" Mode="tcp" Description="Host port for the fake FTP server, ex. 21. Used only with Network Type Bridge, where it maps to port 21 in the container; change it (ex. 8021) if the server already uses 21. With Host or Custom : br0 the port comes from ftp.port in opencanary.conf and the service runs only if ftp.enabled is true there." Type="Port" Display="always" Required="false" Mask="false">21</Config>
+  <Config Name="ssh" Target="22" Default="22" Mode="tcp" Description="Host port for the fake SSH server, ex. 22. Used only with Network Type Bridge, where it maps to port 22 in the container; change it (ex. 8022) if the server already uses 22. With Host or Custom : br0 the port comes from ssh.port in opencanary.conf and the service runs only if ssh.enabled is true there." Type="Port" Display="always" Required="false" Mask="false">22</Config>
+  <Config Name="telnet" Target="23" Default="23" Mode="tcp" Description="Host port for the fake telnet server, ex. 23. Used only with Network Type Bridge, where it maps to port 23 in the container; change it (ex. 8023) if the server already uses 23. With Host or Custom : br0 the port comes from telnet.port in opencanary.conf and the service runs only if telnet.enabled is true there." Type="Port" Display="always" Required="false" Mask="false">23</Config>
+  <Config Name="https" Target="443" Default="443" Mode="tcp" Description="Host port for the fake HTTPS login, ex. 443. Used only with Network Type Bridge, where it maps to port 443 in the container; change it (ex. 8443) if the server already uses 443. With Host or Custom : br0 the port comes from https.port in opencanary.conf and the service runs only if https.enabled is true there." Type="Port" Display="always" Required="false" Mask="false">443</Config>
+  <Config Name="CONFIG" Target="/etc/opencanaryd/" Default="/mnt/user/appdata/opencanary" Mode="rw" Description="Folder with opencanary.conf, the file that chooses the services, ports and logging, ex. /mnt/user/appdata/opencanary. Create the file once before the first start (see the Overview); without it the container stops." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/opencanary</Config>
 </Container>
