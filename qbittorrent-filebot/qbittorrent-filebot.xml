@@ -44,6 +44,7 @@ Note: A valid FileBot license is required to fully utilize the automated feature
   <Changes>
 ### 2026-12-23
 - Update FileBot to v5.3.1
+- Fix TZ variable being ignored (qBittorrent logs and speed scheduler now use local time)
 	  
 ### 2026-11-24
 - Update Qbittorrent to v5.3.1
