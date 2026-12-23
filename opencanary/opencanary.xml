@@ -19,7 +19,15 @@ Then edit /mnt/user/appdata/opencanary/opencanary.conf and start the container.&
 &#xD;
 The default config enables only the FTP service (port 21). Turn on others in opencanary.conf, for example "ssh.enabled": true.&#xD;
 &#xD;
-With Network Type Host, OpenCanary listens on the ports set in opencanary.conf, not on the ports below. If one of them is already in use on the server (22 SSH, 80 and 443 webGUI, 21 when the Unraid FTP server is on), the whole container stops with "Couldn't listen on any:22". Give the container its own IP (Network Type Custom : br0) to use those ports.</Overview>
+With Network Type Host, OpenCanary listens on the ports set in opencanary.conf, not on the ports below. If one of them is already in use on the server (22 SSH, 80 and 443 webGUI, 21 when the Unraid FTP server is on), the whole container stops with "Couldn't listen on any:22". Give the container its own IP (Network Type Custom : br0) to use those ports.&#xD;
+&#xD;
+Logs are written to /var/tmp/opencanary.log inside the container and are lost when it is recreated. To keep them in appdata, set the "file" handler in opencanary.conf to "class": "logging.handlers.RotatingFileHandler", "filename": "/etc/opencanaryd/opencanary.log", "maxBytes": 10485760, "backupCount": 3. OpenCanary runs as nobody, so allow it to rotate the file first, or logging stops at the first rotation. In the Unraid terminal:&#xD;
+cd /mnt/user/appdata/opencanary&#xD;
+touch opencanary.log&#xD;
+chown 65534:65534 opencanary.log&#xD;
+chgrp 65534 .&#xD;
+chmod 1775 .&#xD;
+Then restart the container.</Overview>
   <Category>Tools: Network:Other</Category>
   <WebUI/>
   <TemplateURL/>
@@ -32,6 +40,9 @@ With Network Type Host, OpenCanary listens on the ports set in opencanary.conf, 
   <DonateLink/>
   <Requires/>
   <Changes>
+### 2026-12-23
+- Overview: how to keep the logs in appdata with rotation
+
 ### 2026-12-13
 - Add --tmpfs=/run to Extra Parameters: the container no longer stops after a restart ("Another twistd server is running"). Existing installs: add --tmpfs=/run to Extra Parameters by hand.
 - Overview: how to create opencanary.conf before the first start, default services, port conflicts with Network Type Host
