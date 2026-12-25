@@ -42,6 +42,9 @@ Note: A valid FileBot license is required to fully utilize the automated feature
   <DonateLink>https://www.buymeacoffee.com/pbear</DonateLink>
   <Requires/>
   <Changes>
+### 2026-12-25
+- Update Qbittorrent to v5.3.2
+	  
 ### 2026-12-23
 - Update FileBot to v5.3.1
 - Fix TZ variable being ignored (qBittorrent logs and speed scheduler now use local time)
