@@ -9,23 +9,22 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/imTHAI/unraid-templates/issues</Support>
   <Project>https://github.com/razvandimescu/numa</Project>
-  <ReadMe>https://github.com/razvandimescu/numa/blob/main/recipes/docker.md</ReadMe>
-  <Overview>Numa is a portable DNS resolver written in Rust, with a web dashboard, ad blocking, caching, DNS over TLS/HTTPS, DNSSEC, and forwarding, recursive or ODoH upstream modes.&#xD;
+  <ReadMe>https://github.com/razvandimescu/numa/blob/main/numa.toml</ReadMe>
+  <Overview>Numa is a DNS server with a web dashboard, ad blocking and caching.&#xD;
 &#xD;
-= USE THIS CONTAINER WITH A DEDICATED IP on a custom network (br0, or bond0/eth0 depending on your setup). Numa listens on ports 53, 80, 443, 853 and 5380, and Unraid already uses some of them.&#xD;
-= DASHBOARD LOGIN: any username. The password is the API token. If you did not set one below, run this in the Unraid terminal: docker exec numa numa token&#xD;
-= CONFIGURATION: numa.toml is created in the appdata folder on first start. Edit it, then restart the container.&#xD;
+HOW TO START&#xD;
+1) Give the container its own IP address: choose the network br0 (bond0 or eth0 on some setups) and fill in Fixed IP.&#xD;
+2) Open the WebUI. Type any username. The password is the API token you set below. If you left it empty, run this in the Unraid terminal to see it: docker exec numa numa token&#xD;
+3) On your router or devices, set the DNS server to the IP address of the container.&#xD;
 &#xD;
-By default, Numa forwards queries to the DNS server configured in Unraid. To change that, add ONE of these lines at the VERY TOP of numa.toml, then restart the container:&#xD;
-= Cloudflare over HTTPS: upstream.address = "https://1.1.1.1/dns-query"&#xD;
-= Recursive, straight from the root servers: upstream.mode = "recursive"&#xD;
-Recursive mode needs outbound access to port 53, which some firewalls block or redirect.</Overview>
+WHERE NUMA GETS ITS ANSWERS&#xD;
+By default, Numa asks the DNS server that Unraid uses. To use Cloudflare, another provider, or no provider at all (recursive mode), edit numa.toml in the appdata folder of the container, then restart it. Every option is explained here, see the "Upstream" part: https://github.com/razvandimescu/numa/blob/main/numa.toml</Overview>
   <Category>Network:DNS</Category>
   <WebUI>http://[IP]:[PORT:5380]</WebUI>
   <TemplateURL/>
   <Icon>https://github.com/imTHAI/unraid-templates/raw/main/numa.png</Icon>
   <!-- No square brackets in the Overview: Unraid and CA turn them into HTML tags and strip them, so a
-       TOML section header would vanish. Hence the dotted keys, which only work above the first section. -->
+       TOML section header would vanish. Link to the documented numa.toml instead of quoting it. -->
   <!-- The image keeps numa.toml outside its data volume, and mapping that folder to an empty one hides
        the default config: the dashboard then only listens on 127.0.0.1. Copy the default into appdata
        on first start instead. No semicolon in PostArgs: Unraid splits on it when Tailscale is enabled. -->
