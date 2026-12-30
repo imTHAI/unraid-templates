@@ -16,14 +16,16 @@
 = DASHBOARD LOGIN: any username. The password is the API token. If you did not set one below, run this in the Unraid terminal: docker exec numa numa token&#xD;
 = CONFIGURATION: numa.toml is created in the appdata folder on first start. Edit it, then restart the container.&#xD;
 &#xD;
-By default, Numa forwards queries to the DNS server configured in Unraid. To resolve directly from the root servers instead, add this to numa.toml:&#xD;
-[upstream]&#xD;
-mode = "recursive"&#xD;
+By default, Numa forwards queries to the DNS server configured in Unraid. To change that, add ONE of these lines at the VERY TOP of numa.toml, then restart the container:&#xD;
+= Cloudflare over HTTPS: upstream.address = "https://1.1.1.1/dns-query"&#xD;
+= Recursive, straight from the root servers: upstream.mode = "recursive"&#xD;
 Recursive mode needs outbound access to port 53, which some firewalls block or redirect.</Overview>
   <Category>Network:DNS</Category>
   <WebUI>http://[IP]:[PORT:5380]</WebUI>
   <TemplateURL/>
   <Icon>https://github.com/imTHAI/unraid-templates/raw/main/numa.png</Icon>
+  <!-- No square brackets in the Overview: Unraid and CA turn them into HTML tags and strip them, so a
+       TOML section header would vanish. Hence the dotted keys, which only work above the first section. -->
   <!-- The image keeps numa.toml outside its data volume, and mapping that folder to an empty one hides
        the default config: the dashboard then only listens on 127.0.0.1. Copy the default into appdata
        on first start instead. No semicolon in PostArgs: Unraid splits on it when Tailscale is enabled. -->
