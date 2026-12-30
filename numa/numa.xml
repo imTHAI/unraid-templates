@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>numa</Name>
+  <Repository>ghcr.io/razvandimescu/numa</Repository>
+  <Registry>https://github.com/razvandimescu/numa/pkgs/container/numa</Registry>
+  <Network>br0</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/imTHAI/unraid-templates/issues</Support>
+  <Project>https://github.com/razvandimescu/numa</Project>
+  <ReadMe>https://github.com/razvandimescu/numa/blob/main/recipes/docker.md</ReadMe>
+  <Overview>Numa is a portable DNS resolver written in Rust, with a web dashboard, ad blocking, caching, DNS over TLS/HTTPS, DNSSEC, and forwarding, recursive or ODoH upstream modes.&#xD;
+&#xD;
+= USE THIS CONTAINER WITH A DEDICATED IP on a custom network (br0, or bond0/eth0 depending on your setup). Numa listens on ports 53, 80, 443, 853 and 5380, and Unraid already uses some of them.&#xD;
+= DASHBOARD LOGIN: any username. The password is the API token. If you did not set one below, run this in the Unraid terminal: docker exec numa numa token&#xD;
+= CONFIGURATION: numa.toml is created in the appdata folder on first start. Edit it, then restart the container.&#xD;
+&#xD;
+By default, Numa forwards queries to the DNS server configured in Unraid. To resolve directly from the root servers instead, add this to numa.toml:&#xD;
+[upstream]&#xD;
+mode = "recursive"&#xD;
+Recursive mode needs outbound access to port 53, which some firewalls block or redirect.</Overview>
+  <Category>Network:DNS</Category>
+  <WebUI>http://[IP]:[PORT:5380]</WebUI>
+  <TemplateURL/>
+  <Icon>https://github.com/imTHAI/unraid-templates/raw/main/numa.png</Icon>
+  <!-- The image keeps numa.toml outside its data volume, and mapping that folder to an empty one hides
+       the default config: the dashboard then only listens on 127.0.0.1. Copy the default into appdata
+       on first start instead. No semicolon in PostArgs: Unraid splits on it when Tailscale is enabled. -->
+  <ExtraParams>--entrypoint sh</ExtraParams>
+  <PostArgs>-c '[ -f /var/lib/numa/numa.toml ] || cp /root/.config/numa/numa.toml /var/lib/numa/numa.toml &amp;&amp; exec numa -c /var/lib/numa/numa.toml'</PostArgs>
+  <CPUset/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="Dashboard" Target="5380" Default="5380" Mode="tcp" Description="Web dashboard and API." Type="Port" Display="always" Required="true" Mask="false">5380</Config>
+  <Config Name="AppData" Target="/var/lib/numa" Default="/mnt/user/appdata/numa" Mode="rw" Description="numa.toml, API token, local CA and blocklists." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/numa</Config>
+  <Config Name="API token" Target="NUMA_API_TOKEN" Default="" Mode="" Description="Dashboard password. Leave empty to let Numa generate one, stored in appdata as api_token." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="DNS (UDP)" Target="53" Default="53" Mode="udp" Description="DNS over UDP." Type="Port" Display="advanced" Required="true" Mask="false">53</Config>
+  <Config Name="DNS (TCP)" Target="53" Default="53" Mode="tcp" Description="DNS over TCP." Type="Port" Display="advanced" Required="true" Mask="false">53</Config>
+  <Config Name="DNS over TLS" Target="853" Default="853" Mode="tcp" Description="DNS over TLS, with Numa's own local CA." Type="Port" Display="advanced" Required="false" Mask="false">853</Config>
+</Container>
